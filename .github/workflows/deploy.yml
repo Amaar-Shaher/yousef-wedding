@@ -1,0 +1,68 @@
+name: نشر الدعوة
+
+# ينشر مجلد site/ على GitHub Pages.
+# - عند كل push: ينشر الدعوة كاملة (أو صفحة الشكر إن كان التاريخ بعد الانتهاء).
+# - تلقائياً ظهر ١٢ ديسمبر ٢٠٢٦ (بتوقيت الرياض): يستبدل كل شيء بصفحة الشكر ويحذف الصور من الموقع المنشور.
+# - يدوياً: gh workflow run deploy.yml -f mode=stop   ← إيقاف فوري (صفحة الشكر)
+#           gh workflow run deploy.yml -f mode=auto   ← إعادة التشغيل قبل تاريخ الانتهاء
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "5 9 12 12 *"   # 09:05 UTC = 12:05 الرياض، ١٢ ديسمبر
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = حسب التاريخ | stop = إيقاف فوري وعرض صفحة الشكر"
+        required: true
+        default: auto
+        type: choice
+        options: [auto, stop]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  EXPIRES_AT: "2026-12-12T09:00:00Z"   # يجب أن يطابق EXPIRES_AT في site/index.html (12:00 بتوقيت الرياض)
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: تجهيز الموقع
+        env:
+          MODE: ${{ inputs.mode || 'auto' }}
+        run: |
+          now=$(date -u +%s)
+          exp=$(date -u -d "$EXPIRES_AT" +%s)
+          mkdir -p _site
+          if [ "$MODE" = "stop" ] || [ "$now" -ge "$exp" ]; then
+            echo "▶ نشر صفحة الشكر فقط (MODE=$MODE)"
+            cp site/thanks.html _site/index.html
+            cp site/robots.txt  _site/robots.txt
+          else
+            echo "▶ نشر الدعوة كاملة"
+            cp -r site/. _site/
+            rm -f _site/thanks.html
+          fi
+          touch _site/.nojekyll
+          find _site -type f | sort
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
