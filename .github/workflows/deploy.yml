@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  EXPIRES_AT: "2026-12-12T09:00:00Z"   # يجب أن يطابق EXPIRES_AT في site/index.html و site/dark/ و site/wide/ (12:00 بتوقيت الرياض)
+  EXPIRES_AT: "2026-12-12T09:00:00Z"   # يجب أن يطابق EXPIRES_AT في كل site/**/index.html (12:00 بتوقيت الرياض)
 
 jobs:
   deploy:
@@ -52,7 +52,7 @@ jobs:
             echo "▶ نشر صفحة الشكر فقط (MODE=$MODE)"
             cp site/thanks.html _site/index.html
             cp site/robots.txt  _site/robots.txt
-            for d in dark wide; do                 # روابط التصاميم الأخرى تعرض صفحة الشكر أيضاً
+            for d in dark wide video1 video2 video3; do                 # روابط التصاميم الأخرى تعرض صفحة الشكر أيضاً
               mkdir -p "_site/$d" && cp site/thanks.html "_site/$d/index.html"
             done
           else
