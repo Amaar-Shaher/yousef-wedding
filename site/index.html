@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دعوة حفل زواج يوسف أحمد الرفاعي الجهني</title>
-<meta name="description" content="الجمعة ليلة السبت ٢ رجب ١٤٤٨هـ الموافق ١١ ديسمبر ٢٠٢٦م — قاعة النخيل، أملج. اضغط للوصول إلى الموقع على قوقل ماب.">
+<meta name="description" content="الجمعة ليلة السبت ٢ رجب ١٤٤٨هـ الموافق ١١ ديسمبر ٢٠٢٦م — قاعة النخيل، أملج. اضغط على زر الموقع لفتحه في قوقل ماب.">
 <!-- لا فهرسة ولا أرشفة في محركات البحث -->
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex, nosnippet">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
@@ -62,7 +62,6 @@ body.expired{padding-bottom:16px}
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
     <span>افتح موقع الحفل في قوقل ماب</span>
   </a>
-  <div class="note" id="note" role="status" aria-live="polite"></div>
 </div>
 
 <section class="thanks" aria-live="polite">
@@ -73,18 +72,10 @@ body.expired{padding-bottom:16px}
 <script>
 (function () {
   // ⚙️ إعدادات — يجب أن يطابق EXPIRES_AT تاريخ الانتهاء في .github/workflows/deploy.yml
-  var MAP_URL    = "https://maps.app.goo.gl/5NiWh86n2HZrCVAY6";
   var EXPIRES_AT = "2026-12-12T12:00:00+03:00"; // ظهر يوم السبت بعد ليلة الحفل (بتوقيت الرياض)
-  var DELAY_MS   = 900;                         // يرى الضيف الدعوة لحظة ثم تُفتح الخريطة
 
   if (Date.now() >= Date.parse(EXPIRES_AT)) { document.body.classList.add("expired"); return; }
 
-  var note = document.getElementById("note");
-  note.textContent = "جارٍ فتح موقع الحفل…";
-  setTimeout(function () {
-    try { window.location.replace(MAP_URL); } catch (e) { window.location.href = MAP_URL; }
-    setTimeout(function () { note.textContent = "إذا لم تُفتح الخريطة، اضغط على الزر"; }, 2500);
-  }, DELAY_MS);
 })();
 </script>
 </body>
